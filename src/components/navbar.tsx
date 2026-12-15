@@ -9,7 +9,7 @@ const links = [
 ];
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff4f8b]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#77aee9]";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +33,7 @@ export function Header() {
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
         aria-label="Main"
-        className={`pointer-events-auto relative flex w-full items-center justify-between gap-3 rounded-full border border-[#23123b]/10 bg-white/70 py-2 pl-5 pr-2 backdrop-blur-[14px] backdrop-saturate-150 transition-[max-width,box-shadow] duration-500 motion-reduce:transition-none md:gap-6 md:pl-6 ${
+        className={`pointer-events-auto relative flex w-full items-center justify-between gap-3 rounded-full border border-[#5b8bcc]/14 bg-[#06162b]/95 py-2 pl-5 pr-2 backdrop-blur-[14px] backdrop-saturate-150 transition-[max-width,box-shadow] duration-500 motion-reduce:transition-none md:gap-6 md:pl-6 ${
           scrolled
             ? "md:max-w-190 shadow-[0_12px_32px_-14px_rgba(35,18,59,0.35)]"
             : "md:max-w-240"
@@ -43,7 +43,7 @@ export function Header() {
           to="/"
           end
           onClick={close}
-          className={`text-[0.95rem] font-extrabold tracking-[0.22em] text-[#23123b] no-underline ${focusRing}`}
+          className={`text-[0.95rem] font-extrabold tracking-[0.22em] text-[#6f96bf] no-underline ${focusRing}`}
         >
           ALEESHA
         </NavLink>
@@ -64,8 +64,8 @@ export function Header() {
               className={({ isActive }) =>
                 `rounded-full px-4.5 py-3.5 text-[1.05rem] font-semibold no-underline transition-colors duration-200 motion-reduce:transition-none md:px-4 md:py-2 md:text-[0.95rem] ${focusRing} ${
                   isActive
-                    ? "bg-[#23123b] text-white"
-                    : "text-[#23123b]/70 hover:bg-[#23123b]/[0.07] hover:text-[#23123b]"
+                    ? "bg-[#0b2a4d] text-[#91b9e7]"
+                    : "text-[#7894b1] hover:bg-[#5b8bcc]/10 hover:text-[#a9cbea]"
                 }`
               }
             >
@@ -77,7 +77,7 @@ export function Header() {
         <NavLink
           to="/contact"
           onClick={close}
-          className={`ml-auto whitespace-nowrap rounded-full bg-[#ff4f8b] bg-[linear-gradient(#23123b,#23123b)] bg-size-[0%_100%] bg-no-repeat px-4 py-2.5 text-[0.95rem] font-semibold text-white no-underline transition-[background-size] duration-300 hover:bg-size-[100%_100%] motion-reduce:transition-none md:ml-0 md:px-5.5 md:py-3 ${focusRing}`}
+          className={`ml-auto whitespace-nowrap rounded-full bg-[#2777c5] bg-[linear-gradient(#15518f,#15518f)] bg-size-[0%_100%] bg-no-repeat px-4 py-2.5 text-[0.95rem] font-semibold text-white no-underline transition-[background-size] duration-300 hover:bg-size-[100%_100%] motion-reduce:transition-none md:ml-0 md:px-5.5 md:py-3 ${focusRing}`}
         >
           Let’s talk
         </NavLink>
@@ -91,12 +91,12 @@ export function Header() {
           className={`relative h-11 w-11 shrink-0 rounded-full bg-[#23123b]/[0.07] md:hidden ${focusRing}`}
         >
           <span
-            className={`absolute left-3.25 h-0.5 w-4.5 rounded-sm bg-[#23123b] transition-transform duration-200 motion-reduce:transition-none ${
+            className={`absolute left-3.25 h-0.5 w-4.5 rounded-sm bg-[#87acd1] transition-transform duration-200 motion-reduce:transition-none ${
               open ? "top-5.25 rotate-45" : "top-4.25"
             }`}
           />
           <span
-            className={`absolute left-3.25 h-0.5 w-4.5 rounded-sm bg-[#23123b] transition-transform duration-200 motion-reduce:transition-none ${
+            className={`absolute left-3.25 h-0.5 w-4.5 rounded-sm bg-[#87acd1] transition-transform duration-200 motion-reduce:transition-none ${
               open ? "top-5.25 -rotate-45" : "top-4.25"
             }`}
           />

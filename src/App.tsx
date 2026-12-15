@@ -8,13 +8,8 @@ import {
 } from "react-router-dom";
 import "./App.css";
 import { Header } from "./components/navbar";
-
-const services = [
-  "Interaction Design",
-  "User Experience Design",
-  "Wire Framing",
-  "User Interface Design",
-];
+import { About } from "./pages/About";
+import { Services } from "./pages/Services";
 
 const projects = [
   {
@@ -83,132 +78,8 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Navigate to="/about" replace />} />
-          <Route
-            path="/about"
-            element={
-              <div className="flex justify-between p-12 mt-32 h-screen mx-16">
-                <div className="">
-                  <p className="">
-                    I'm Aleesha — a UI/UX designer focused on creating
-                    thoughtful, user-centered digital experiences that feel
-                    clear and human.
-                  </p>
-
-                  <motion.button
-                    className="outline-button"
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    More about me <ChevronRight size={12} />
-                  </motion.button>
-
-                  <div className="work-grid">
-                    {["UX Research", "UI Design", "How I work"].map(
-                      (item, i) => (
-                        <motion.div
-                          className="mini-card"
-                          key={item}
-                          initial={{ opacity: 0, y: 15 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.5 + i * 0.1 }}
-                        >
-                          <h3>{item}</h3>
-                          <p>
-                            {i === 0
-                              ? "Understanding people, context and intent."
-                              : i === 1
-                                ? "Turning complex ideas into focused interfaces."
-                                : "Discovery, structure, design and iteration."}
-                          </p>
-                          <div className="mini-tags">
-                            <span>
-                              {i === 0
-                                ? "RESEARCH"
-                                : i === 1
-                                  ? "VISUAL"
-                                  : "PROCESS"}
-                            </span>
-                            <b>{i === 2 ? "02" : "01"}</b>
-                          </div>
-                        </motion.div>
-                      ),
-                    )}
-                  </div>
-                </div>
-                <div className="">
-                  <motion.div
-                    className=""
-                    animate={{ y: [0, -5, 0] }}
-                    transition={{
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <img src="./main-image.png" alt="main-image" />
-                  </motion.div>
-                </div>
-              </div>
-            }
-          />
-          <Route
-            path="/services"
-            element={
-              <Section
-                id="services"
-                label="SERVICES"
-                title="FOCUSED<br />SERVICES."
-                content={
-                  <>
-                    <p className="intro">
-                      Clear ideas become useful experiences through strategy,
-                      systems and craft.
-                    </p>
-                    <motion.button
-                      className="outline-button"
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.97 }}
-                    >
-                      View services <ChevronRight size={12} />
-                    </motion.button>
-                    <div className="service-grid">
-                      {services.map((service, i) => (
-                        <motion.article
-                          className="service-card"
-                          key={service}
-                          initial={{ opacity: 0, y: 18 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.35 + i * 0.09 }}
-                          whileHover={{ y: -4 }}
-                        >
-                          <h3>{service}</h3>
-                          <p>
-                            {i % 2 === 0
-                              ? "Research-led structure and decisions."
-                              : "Creating intentional digital experiences."}
-                          </p>
-                        </motion.article>
-                      ))}
-                    </div>
-                    <motion.article
-                      className="cta-card"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.75 }}
-                    >
-                      <p>
-                        Need help bringing your idea into focus and turning it
-                        into an interface?
-                      </p>
-                      <motion.button whileHover={{ x: 3 }}>
-                        <ArrowUpRight size={12} />
-                      </motion.button>
-                    </motion.article>
-                  </>
-                }
-              />
-            }
-          />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
           <Route
             path="/work"
             element={
