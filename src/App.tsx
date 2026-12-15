@@ -10,33 +10,7 @@ import "./App.css";
 import { Header } from "./components/navbar";
 import { About } from "./pages/About";
 import { Services } from "./pages/Services";
-
-const projects = [
-  {
-    title: "RentEase",
-    subtitle: "Web Platform",
-    className: "rentease",
-    index: "01",
-  },
-  {
-    title: "Space & Form",
-    subtitle: "Interior Design",
-    className: "space",
-    index: "02",
-  },
-  {
-    title: "Axis Smart Home",
-    subtitle: "IoT Dashboard",
-    className: "axis",
-    index: "03",
-  },
-  {
-    title: "MediAssign",
-    subtitle: "Dashboard UI",
-    className: "medi",
-    index: "04",
-  },
-];
+import { Work } from "./pages/Work";
 
 function Label({ text }: { text: string }) {
   return (
@@ -80,102 +54,7 @@ function App() {
           <Route path="/" element={<Navigate to="/about" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
-          <Route
-            path="/work"
-            element={
-              <Section
-                id="work"
-                label="WORK"
-                title="PROJECT<br />SHOWCASE."
-                content={
-                  <div className="project-grid">
-                    {projects.map((project, i) => (
-                      <motion.article
-                        className="project-card"
-                        key={project.title}
-                        initial={{ opacity: 0, y: 22 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.35 + i * 0.1 }}
-                        whileHover={{ y: -5 }}
-                      >
-                        <h3>{project.title}</h3>
-                        <span>{project.subtitle}</span>
-                        <div className={`mockup ${project.className}`}>
-                          {project.className === "rentease" && (
-                            <>
-                              <div className="browser-top">
-                                <i />
-                                <i />
-                                <i />
-                              </div>
-                              <div className="map-lines">
-                                <b />
-                                <b />
-                                <b />
-                              </div>
-                              <div className="property">
-                                <b />
-                                <i />
-                                <i />
-                              </div>
-                            </>
-                          )}
-                          {project.className === "space" && (
-                            <>
-                              <div className="brand">
-                                <b>
-                                  Space &<br />
-                                  Form
-                                </b>
-                                <i />
-                              </div>
-                              <div className="arch">
-                                <i />
-                                <b />
-                                <em />
-                              </div>
-                            </>
-                          )}
-                          {project.className === "axis" && (
-                            <>
-                              <div className="axis-sidebar" />
-                              <div className="axis-head" />
-                              <div className="axis-chart">
-                                <i />
-                                <i />
-                                <i />
-                                <i />
-                                <i />
-                              </div>
-                              <div className="axis-card">
-                                <b />
-                                <b />
-                                <b />
-                              </div>
-                            </>
-                          )}
-                          {project.className === "medi" && (
-                            <>
-                              <div className="medi-nav" />
-                              <div className="medi-main">
-                                <b />
-                                <i />
-                                <i />
-                                <i />
-                                <i />
-                              </div>
-                              <div className="medi-side" />
-                            </>
-                          )}
-                        </div>
-                        <p>{project.index} — Selected project</p>
-                      </motion.article>
-                    ))}
-                  </div>
-                }
-              />
-            }
-          />
+          <Route path="/work" element={<Work />} />
           <Route
             path="/contact"
             element={
