@@ -1,0 +1,18 @@
+@import "tailwindcss";
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #b8c8dc;
+  background: #020d1d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+#root { min-height: 100vh; }
